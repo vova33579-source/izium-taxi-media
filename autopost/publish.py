@@ -15,8 +15,18 @@ IG_USER = "17841410774807209"
 WINDOW_H = 8          # publish late items up to 8 h after their time, never older
 LINK_VIEWS = 100      # Threads: add bot link reply only after this many views
 DRY = os.environ.get("DRY_RUN") == "1"
-TT = os.environ.get("THREADS_TOKEN", "")
-IT = os.environ.get("IG_TOKEN", "")
+def _clean(t):
+    t = (t or "").strip().strip('"').strip("'").strip()
+    if t.lower().startswith("bearer "):
+        t = t[7:].strip()
+    for pre in ("T=", "I="):
+        if t.startswith(pre):
+            t = t[2:].strip().strip("'").strip('"')
+    return "".join(t.split())
+
+
+TT = _clean(os.environ.get("THREADS_TOKEN"))
+IT = _clean(os.environ.get("IG_TOKEN"))
 
 
 def call(method, url, data=None, bearer=None):
@@ -100,6 +110,7 @@ def token_check():
         out.append("instagram OK @" + me.get("username", "?"))
     except Exception as e:
         out.append("instagram FAIL " + str(e)[:120])
+    out.append(f"len threads={len(TT)} starts={TT[:3]!r}; ig={len(IT)} starts={IT[:3]!r}")
     stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     open(os.path.join(HERE, "check.txt"), "w").write(stamp + "\n" + "\n".join(out) + "\n")
     print(*out, sep="\n")
