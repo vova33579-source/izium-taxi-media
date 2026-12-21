@@ -110,7 +110,7 @@ def token_check():
         out.append("instagram OK @" + me.get("username", "?"))
     except Exception as e:
         out.append("instagram FAIL " + str(e)[:120])
-    out.append(f"len threads={len(TT)} starts={TT[:3]!r}; ig={len(IT)} starts={IT[:3]!r}")
+    out.append(f"len threads={len(TT)} thA={TT.startswith('TH')}; ig={len(IT)} eaa={IT.startswith('EAA')}")
     stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     open(os.path.join(HERE, "check.txt"), "w").write(stamp + "\n" + "\n".join(out) + "\n")
     print(*out, sep="\n")
