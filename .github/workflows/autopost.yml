@@ -31,5 +31,5 @@ jobs:
         run: |
           git config user.name "autopost"
           git config user.email "autopost@users.noreply.github.com"
-          git add autopost/state.json autopost/check.txt 2>/dev/null || true
+          for f in autopost/state.json autopost/check.txt; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || (git commit -m "autopost state" && git push)
