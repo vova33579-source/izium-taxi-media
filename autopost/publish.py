@@ -88,7 +88,26 @@ def publish(it):
     return {"post_id": mid, "url": link}
 
 
+def token_check():
+    out = []
+    try:
+        me = call("GET", TH + "/me?fields=username", bearer=TT)
+        out.append("threads OK @" + me.get("username", "?"))
+    except Exception as e:
+        out.append("threads FAIL " + str(e)[:120])
+    try:
+        me = ig("GET", "/" + IG_USER, {"fields": "username"})
+        out.append("instagram OK @" + me.get("username", "?"))
+    except Exception as e:
+        out.append("instagram FAIL " + str(e)[:120])
+    stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    open(os.path.join(HERE, "check.txt"), "w").write(stamp + "\n" + "\n".join(out) + "\n")
+    print(*out, sep="\n")
+
+
 def main():
+    if DRY:
+        token_check()
     sched = json.load(open(os.path.join(HERE, "schedule.json")))
     sp = os.path.join(HERE, "state.json")
     state = json.load(open(sp)) if os.path.exists(sp) else {}
