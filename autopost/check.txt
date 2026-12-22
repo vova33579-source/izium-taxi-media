@@ -1,4 +1,4 @@
-2026-12-22T00:00:03+00:00
-threads FAIL GET https://graph.threads.net/v1.0/me -> 401 b'{"error":{"message":"Invalid OAuth access token - Cannot parse access tok
+2026-12-22T00:04:32+00:00
+threads OK @izium.taxi
 instagram OK @izium.taxi
-len threads=247 thA=False; ig=250 eaa=True
+len threads=198 thA=True; ig=250 eaa=True
