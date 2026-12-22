@@ -13,7 +13,7 @@ TH = "https://graph.threads.net/v1.0"
 FB = "https://graph.facebook.com/v21.0"
 IG_USER = "17841410774807209"
 WINDOW_H = 8          # publish late items up to 8 h after their time, never older
-LINK_VIEWS = 100      # Threads: add bot link reply only after this many views
+LINK_VIEWS = 1000     # user rule 22.12: bot link only after 1000+ views (Threads; IG views not readable via API)
 DRY = os.environ.get("DRY_RUN") == "1"
 def _clean(t):
     t = (t or "").strip().strip('"').strip("'").strip()
