@@ -1,4 +1,4 @@
-2026-12-22T00:04:32+00:00
+2026-12-23T06:49:11+00:00
 threads OK @izium.taxi
-instagram OK @izium.taxi
+instagram FAIL GET https://graph.facebook.com/v21.0/17841410774807209 -> 400 b'{"error":{"message":"API access blocked.","code":200,"ty
 len threads=198 thA=True; ig=250 eaa=True
