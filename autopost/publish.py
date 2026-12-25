@@ -88,8 +88,10 @@ def publish(it):
         cid = ig("POST", f"/{IG_USER}/media", {"media_type": "CAROUSEL", "children": ",".join(kids),
                                                 "caption": it["text"]})["id"]
     else:
-        cid = ig("POST", f"/{IG_USER}/media", {"media_type": "REELS", "video_url": RAW + it["media"],
-                                                "caption": it["text"], "share_to_feed": "true"})["id"]
+        d = {"media_type": "REELS", "video_url": RAW + it["media"], "caption": it["text"], "share_to_feed": "true"}
+        if it.get("cover"):
+            d["cover_url"] = RAW + it["cover"]
+        cid = ig("POST", f"/{IG_USER}/media", d)["id"]
     ig_wait(cid)
     mid = ig("POST", f"/{IG_USER}/media_publish", {"creation_id": cid})["id"]
     if it.get("comment"):
