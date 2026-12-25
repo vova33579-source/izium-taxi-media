@@ -1,4 +1,4 @@
-2026-12-25T20:41:19+00:00
+2026-12-25T20:42:48+00:00
 threads OK @izium.taxi
-instagram FAIL GET https://graph.facebook.com/v21.0/17841410774807209 -> 400 b'{"error":{"message":"Invalid OAuth access token - Cannot
-len threads=198 thA=True; ig=263 eaa=False
+instagram OK @izium.taxi
+len threads=198 thA=True; ig=255 eaa=True
