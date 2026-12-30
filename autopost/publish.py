@@ -73,6 +73,26 @@ def ig_wait(cid):
     raise RuntimeError("ig container timeout")
 
 
+def already_live(it, at):
+    """Return url if the same text was already posted after the slot time (guards Actions/watchdog races)."""
+    want = (it["text"] or "").strip()[:60]
+    try:
+        if it["net"] == "threads":
+            items = call("GET", f"{TH}/me/threads?fields=text,timestamp,permalink&limit=8", bearer=TT).get("data", [])
+            key, url = "text", "permalink"
+        else:
+            items = ig("GET", f"/{IG_USER}/media", {"fields": "caption,timestamp,permalink", "limit": 8}).get("data", [])
+            key, url = "caption", "permalink"
+    except Exception as e:
+        print("  dedupe check failed:", str(e)[:120])
+        return None
+    for m in items:
+        ts = dt.datetime.strptime(m["timestamp"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc)
+        if ts >= at - dt.timedelta(minutes=5) and (m.get(key) or "").strip()[:60] == want:
+            return {"post_id": m["id"], "url": m.get(url)}
+    return None
+
+
 def publish(it):
     if it["net"] == "threads":
         p = {"media_type": it["kind"], "text": it["text"], "topic_tag": "Ізюм"}
@@ -139,7 +159,13 @@ def main():
         if DRY:
             continue
         try:
-            r = publish(it)
+            r = already_live(it, at)
+            if r:
+                print("  already live, recording only")
+                if it["net"] == "threads":
+                    r["link_done"] = False
+            else:
+                r = publish(it)
             r["at"] = now.isoformat(timespec="seconds")
             r["link"] = it.get("link")
             state[it["id"]] = r
