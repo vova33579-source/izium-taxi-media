@@ -291,7 +291,7 @@
   "link_done": false,
   "at": "2026-12-31T06:50:48+00:00",
   "link": "Замовити таксі: t.me/izium_taxi_bot 🚕",
-  "views": 31
+  "views": 32
  },
  "312-th": {
   "post_id": "17899252053436362",
@@ -336,5 +336,11 @@
   "at": "2027-01-01T06:50:50+00:00",
   "link": "Замовити таксі: t.me/izium_taxi_bot 🚕",
   "views": 2
+ },
+ "01a-ig": {
+  "post_id": "18024794576985644",
+  "url": "https://www.instagram.com/reel/DhplTZDBoy9/",
+  "at": "2027-01-01T10:25:26+00:00",
+  "link": null
  }
 }
